@@ -22,20 +22,17 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: movie/package-lock.json
 
       - name: Install dependencies
         run: npm ci
-        working-directory: ./movie
 
       - name: Build project
         run: npm run build
-        working-directory: ./movie
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./movie/dist
+          path: ./dist
 
   deploy:
     environment:
